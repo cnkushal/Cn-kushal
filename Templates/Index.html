@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect | Student Hub</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">C</span><div>Campus<span>Connect</span></div></div>
+    <p class="nav-label">MENU</p>
+    <a class="nav-link active" href="#overview">▦ &nbsp; Overview</a>
+    <a class="nav-link" href="#planner">▣ &nbsp; Study planner</a>
+    <a class="nav-link" href="#lost">⌕ &nbsp; Lost & found</a>
+    <a class="nav-link" href="#events">◷ &nbsp; College events</a>
+    <a class="nav-link" href="#helpdesk">✉ &nbsp; Help desk</a>
+    <div class="sidebar-note"><div class="note-icon">✦</div><b>Student tip</b><p>Small steps every day make a big difference.</p></div>
+    <div class="profile"><div class="avatar">S</div><div><b>Student</b><small>Campus member</small></div></div>
+  </aside>
+
+  <main class="main" id="overview">
+    <header class="topbar">
+      <div><p class="eyebrow">STUDENT PORTAL</p><h1>Good day, Student <span>✦</span></h1><p class="muted">Here’s what’s happening around your campus.</p></div>
+      <div class="date-pill" id="todayDate">Your campus hub</div>
+    </header>
+
+    <section class="welcome">
+      <div><p class="eyebrow light">YOUR CAMPUS, ONE PLACE</p><h2>Make college life<br>more organised.</h2><p>Keep track of your tasks, discover campus updates and help your college community.</p><a href="#planner" class="white-button">Plan my day&nbsp; →</a></div>
+      <div class="welcome-art"><div class="art-circle">✦</div><div class="art-card"><span>THIS WEEK</span><strong>Learn. Connect.<br>Achieve.</strong><small>Your student journey starts here.</small></div></div>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card"><div class="stat-icon purple">▣</div><div><small>My tasks</small><strong id="taskCount">{{ tasks|length }}</strong><span>In your planner</span></div></article>
+      <article class="stat-card"><div class="stat-icon orange">⌕</div><div><small>Lost & found posts</small><strong id="itemCount">{{ items|length }}</strong><span>Community listings</span></div></article>
+      <article class="stat-card"><div class="stat-icon green">✉</div><div><small>Help desk reports</small><strong>{{ complaints|length }}</strong><span>Recent submissions</span></div></article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel" id="planner">
+        <div class="section-heading"><div><p class="eyebrow">STAY ON TRACK</p><h3>My study planner</h3></div><span class="tag">PERSONAL</span></div>
+        <form id="taskForm" class="inline-form"><input id="taskTitle" placeholder="Add a study task..." required><input id="taskDue" placeholder="Due (e.g. Friday)"><button type="submit">+ Add</button></form>
+        <div id="taskList" class="task-list">
+          {% for task in tasks %}
+          <div class="task-row" data-id="{{ task.id }}"><button class="check {% if task.done %}checked{% endif %}" aria-label="Mark task complete">{% if task.done %}✓{% endif %}</button><div class="task-copy {% if task.done %}done{% endif %}"><b>{{ task.title }}</b><small>{{ task.due or 'No due date' }}</small></div></div>
+          {% else %}<p class="empty">No tasks yet. Add your first study task.</p>{% endfor %}
+        </div>
+      </section>
+
+      <section class="panel" id="events">
+        <div class="section-heading"><div><p class="eyebrow">CAMPUS LIFE</p><h3>Upcoming events</h3></div><span class="tag">SAMPLE</span></div>
+        <div class="event"><div class="event-date"><b>12</b><small>JAN</small></div><div><b>Project Showcase</b><p>Present ideas and prototypes.</p><small>Innovation Lab · 10:00 AM</small></div></div>
+        <div class="event"><div class="event-date peach"><b>18</b><small>JAN</small></div><div><b>Web Design Workshop</b><p>Learn the basics of web design.</p><small>Computer Lab · 2:00 PM</small></div></div>
+        <p class="footnote">Demo events only. Replace these with your college’s actual events.</p>
+      </section>
+
+      <section class="panel" id="lost">
+        <div class="section-heading"><div><p class="eyebrow">HELP EACH OTHER</p><h3>Lost & found</h3></div><span class="tag">COMMUNITY</span></div>
+        <form id="lostForm" class="stack-form"><input id="itemName" placeholder="Item name (e.g. Water bottle)" required><textarea id="itemDetails" placeholder="Where was it lost or found?" required></textarea><input id="itemContact" placeholder="Contact detail (use a safe college contact)" required><button type="submit">Post an item</button></form>
+        <div id="itemList" class="listing-list">
+          {% for item in items %}
+          <div class="listing"><div class="listing-symbol">⌕</div><div><b>{{ item.item }}</b><p>{{ item.details }}</p><small>Contact: {{ item.contact }} · {{ item.status }}</small></div></div>
+          {% else %}<p class="empty">No listings yet. Be the first to post.</p>{% endfor %}
+        </div>
+      </section>
+
+      <section class="panel" id="helpdesk">
+        <div class="section-heading"><div><p class="eyebrow">MAKE CAMPUS BETTER</p><h3>Campus help desk</h3></div><span class="tag">FEEDBACK</span></div>
+        <form id="helpForm" class="stack-form"><select id="helpCategory"><option value="">Choose a category</option><option>Classroom</option><option>Laboratory</option><option>Library</option><option>Campus facilities</option><option>Other</option></select><textarea id="helpDetails" placeholder="Describe the issue or suggestion..." required></textarea><button type="submit">Submit feedback</button></form>
+        <div id="helpMessage" class="notice">Your feedback can help improve the campus experience.</div>
+      </section>
+    </div>
+    <footer>CampusConnect · Student project prototype · Built with HTML, CSS, JavaScript & Python</footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
